@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://dafubh1yp1v17"]
+
+[ext_resource type="Script" uid="uid://kvi2hm1y1u82" path="res://infinite/ground.gd" id="1_0lup4"]
+[ext_resource type="Texture2D" uid="uid://b6i6jjxjswvbx" path="res://infinite/sprites/platforms.png" id="2_2sk0q"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lusm7"]
+size = Vector2(183, 34)
+
+[node name="Ground" type="StaticBody2D"]
+script = ExtResource("1_0lup4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_lusm7")
+
+[node name="Platforms" type="Sprite2D" parent="."]
+scale = Vector2(4.05413, 4.15708)
+texture = ExtResource("2_2sk0q")

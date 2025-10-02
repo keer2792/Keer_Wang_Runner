@@ -1,0 +1,175 @@
+[gd_scene load_steps=25 format=3 uid="uid://b2tpssd25gv5c"]
+
+[ext_resource type="Script" uid="uid://diss0cpfb4wg1" path="res://infinite/inf_player.gd" id="1_6mglw"]
+[ext_resource type="SpriteFrames" uid="uid://xhn06ynrfspg" path="res://infinite/player_frames.tres" id="1_ueueb"]
+[ext_resource type="PackedScene" uid="uid://dafubh1yp1v17" path="res://infinite/ground.tscn" id="3_rf263"]
+[ext_resource type="Script" uid="uid://j1aer68cjn2l" path="res://infinite/ground_spawner.gd" id="4_lusm7"]
+[ext_resource type="AudioStream" uid="uid://c1rgb5nkuhcn3" path="res://infinite/sounds/jump.wav" id="5_8imxl"]
+[ext_resource type="Script" uid="uid://dpqqp6226o1dv" path="res://infinite/coin.gd" id="5_oytet"]
+[ext_resource type="Texture2D" uid="uid://dlmww4e4184cl" path="res://infinite/sprites/coin.png" id="6_jgccv"]
+[ext_resource type="AudioStream" uid="uid://0b4wd0sfqe1x" path="res://infinite/sounds/crash.wav" id="6_jo5b5"]
+[ext_resource type="AudioStream" uid="uid://ydngritekus" path="res://infinite/sounds/Ludum Dare 38 - Track 2.wav" id="9_x4awk"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6smlg"]
+radius = 48.0
+height = 102.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6i3b3"]
+size = Vector2(49.5, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8imxl"]
+atlas = ExtResource("6_jgccv")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jo5b5"]
+atlas = ExtResource("6_jgccv")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x4awk"]
+atlas = ExtResource("6_jgccv")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l4d6q"]
+atlas = ExtResource("6_jgccv")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_owesv"]
+atlas = ExtResource("6_jgccv")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1mpp7"]
+atlas = ExtResource("6_jgccv")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ul6y"]
+atlas = ExtResource("6_jgccv")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_020od"]
+atlas = ExtResource("6_jgccv")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l56y1"]
+atlas = ExtResource("6_jgccv")
+region = Rect2(128, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_drx0w"]
+atlas = ExtResource("6_jgccv")
+region = Rect2(144, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_63sak"]
+atlas = ExtResource("6_jgccv")
+region = Rect2(160, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g6ncj"]
+atlas = ExtResource("6_jgccv")
+region = Rect2(176, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7cu70"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8imxl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jo5b5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x4awk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l4d6q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_owesv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1mpp7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ul6y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_020od")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l56y1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_drx0w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_63sak")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g6ncj")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="InfiniteRunner" type="Node2D"]
+
+[node name="Ground_spawner" type="Node2D" parent="."]
+position = Vector2(1252, 436)
+script = ExtResource("4_lusm7")
+
+[node name="Timer" type="Timer" parent="Ground_spawner"]
+autostart = true
+
+[node name="Ground" parent="." instance=ExtResource("3_rf263")]
+position = Vector2(302, 456)
+
+[node name="Ground2" parent="." instance=ExtResource("3_rf263")]
+position = Vector2(589, 453)
+
+[node name="Ground5" parent="." instance=ExtResource("3_rf263")]
+position = Vector2(869, 446)
+
+[node name="Ground4" parent="." instance=ExtResource("3_rf263")]
+position = Vector2(1154, 443)
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(295, 319)
+script = ExtResource("1_6mglw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("CapsuleShape2D_6smlg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player"]
+position = Vector2(2, -42)
+scale = Vector2(3.28125, 2.94792)
+sprite_frames = ExtResource("1_ueueb")
+animation = &"hurt"
+autoplay = "default"
+
+[node name="SFX" type="Node2D" parent="Player"]
+
+[node name="JUMP" type="AudioStreamPlayer" parent="Player/SFX"]
+stream = ExtResource("5_8imxl")
+
+[node name="Crash" type="AudioStreamPlayer" parent="Player/SFX"]
+stream = ExtResource("6_jo5b5")
+
+[node name="Coin" type="Area2D" parent="."]
+position = Vector2(1114, 386)
+script = ExtResource("5_oytet")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Coin"]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_6i3b3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Coin"]
+position = Vector2(1, 3)
+scale = Vector2(4.85653, 4.21684)
+sprite_frames = SubResource("SpriteFrames_7cu70")
+
+[node name="AudioListener2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("9_x4awk")
+autoplay = true
+
+[connection signal="timeout" from="Ground_spawner/Timer" to="Ground_spawner" method="_on_timer_timeout"]
+[connection signal="timeout" from="Ground_spawner/Timer" to="Player" method="_on_timer_timeout"]
+[connection signal="animation_finished" from="Player/AnimatedSprite2D" to="Player" method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="body_entered" from="Coin" to="Coin" method="_on_body_entered"]
